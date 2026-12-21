@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101316">
+  <title> Мій світ Arknights: Endfield </title>
+  <meta name="description" content="Фансторінка українською про Arknights: Endfield. Досліджуй Талос-II, знайомся з персонажами та відкривай нові можливості.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #101316;
+      --panel: #191f23;
+      --panel-2: #20282d;
+      --text: #edf3f4;
+      --muted: #9ba9ad;
+      --yellow: #f5d34f;
+      --cyan: #54e6f2;
+      --line: rgba(176, 207, 211, .14);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background: var(--bg);
+      font-family: 'Manrope', sans-serif; line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(circle at 80% 10%, rgba(84,230,242,.09), transparent 28%),
+                  radial-gradient(circle at 5% 60%, rgba(245,211,79,.055), transparent 25%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .topbar {
+      position: absolute; inset: 0 0 auto; z-index: 5; height: 84px;
+      display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font: 800 15px 'Exo 2', sans-serif; letter-spacing: .12em; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid var(--cyan); color: var(--cyan); transform: rotate(45deg);
+      box-shadow: 0 0 18px rgba(84,230,242,.18);
+    }
+    .brand-mark span { transform: rotate(-45deg); font-size: 18px; }
+    .nav-links { display: flex; gap: 30px; color: #bdc8ca; font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-tag { color: var(--yellow); font: 700 11px 'Exo 2', sans-serif; letter-spacing: .15em; }
+
+    .hero {
+      min-height: 740px; padding: 160px 0 100px; position: relative; display: flex; align-items: center;
+      background: linear-gradient(90deg, rgba(10,14,17,.96) 0%, rgba(10,14,17,.83) 43%, rgba(10,14,17,.22) 100%),
+                  linear-gradient(0deg, rgba(10,14,17,.42), transparent 48%),
+                  url('https://www.endfielddex.com/images/gallery/banner_home.jpg') center 42% / cover no-repeat;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after { content:""; position:absolute; pointer-events:none; }
+    .hero::before {
+      width: 610px; height: 610px; right: 4%; top: 100px; border: 1px solid rgba(84,230,242,.24);
+      transform: rotate(45deg); box-shadow: 0 0 0 34px rgba(84,230,242,.025), 0 0 0 80px rgba(84,230,242,.018);
+    }
+    .hero::after {
+      width: 460px; height: 460px; right: 10%; top: 175px;
+      background: linear-gradient(145deg, rgba(84,230,242,.17), rgba(245,211,79,.07));
+      clip-path: polygon(50% 0, 95% 24%, 82% 78%, 50% 100%, 15% 77%, 4% 25%);
+      border: 1px solid rgba(84,230,242,.3); filter: drop-shadow(0 0 40px rgba(84,230,242,.2));
+    }
+    .hero-art { display:none; }
+    .hero-art small { position: absolute; bottom: 12px; right: -30px; font: 700 10px 'Exo 2', sans-serif; letter-spacing: .3em; color: var(--cyan); }
+    .hero-content { position: relative; z-index: 2; max-width: 650px; }
+    .eyebrow { color: var(--cyan); font: 800 11px 'Exo 2', sans-serif; letter-spacing: .28em; text-transform: uppercase; }
+    h1 {
+      margin: 18px 0 18px; font: 900 clamp(48px, 8vw, 92px)/.92 'Exo 2', sans-serif;
+      letter-spacing: -.045em; text-transform: uppercase;
+    }
+    h1 span { display: block; color: var(--yellow); text-shadow: 0 0 30px rgba(245,211,79,.14); }
+    .hero p { max-width: 520px; color: #b5c1c4; font-size: 15px; margin: 26px 0 34px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 15px 23px; min-height: 52px; border: 1px solid var(--yellow);
+      background: var(--yellow); color: #171a1b; font: 900 12px 'Exo 2', sans-serif;
+      letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: .2s;
+      clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 13px 100%, 0 calc(100% - 13px));
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(245,211,79,.2); }
+    .btn.secondary { background: transparent; color: var(--text); border-color: rgba(84,230,242,.65); }
+    .btn.secondary:hover { color: var(--cyan); box-shadow: 0 8px 28px rgba(84,230,242,.12); }
+    .hero-index { display: flex; align-items: center; gap: 14px; margin-top: 62px; color: #778589; font: 700 10px 'Exo 2', sans-serif; letter-spacing: .2em; }
+    .hero-index::before { content:""; width: 52px; height: 1px; background: var(--cyan); }
+
+    section { padding: 105px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 42px; }
+    .section-kicker { color: var(--yellow); font: 800 10px 'Exo 2', sans-serif; letter-spacing: .25em; text-transform: uppercase; }
+    h2 { margin: 8px 0 0; font: 800 clamp(30px, 5vw, 48px)/1.05 'Exo 2', sans-serif; text-transform: uppercase; letter-spacing: -.025em; }
+    .section-head p { max-width: 380px; color: var(--muted); font-size: 13px; margin: 0; }
+    .reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .reason {
+      min-height: 265px; padding: 28px; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(36,47,52,.9), rgba(23,29,32,.95));
+      border: 1px solid var(--line); transition: transform .25s, border-color .25s;
+    }
+    .reason:hover { transform: translateY(-7px); border-color: rgba(84,230,242,.55); }
+    .reason::after { content: attr(data-number); position: absolute; right: 16px; bottom: -38px; color: rgba(255,255,255,.035); font: 900 150px 'Exo 2', sans-serif; }
+    .reason-icon { width: 48px; height: 48px; display: grid; place-items: center; color: var(--cyan); font-size: 23px; border: 1px solid rgba(84,230,242,.35); background: rgba(84,230,242,.06); }
+    .reason h3 { margin: 25px 0 10px; font: 800 19px 'Exo 2', sans-serif; text-transform: uppercase; }
+    .reason p { max-width: 290px; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .world {
+      background: linear-gradient(90deg, #1a2226, #141a1e);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .world-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .world-visual {
+      min-height: 360px; position: relative; display: grid; place-items: center; overflow: hidden;
+      background: #11191d url('https://img.youtube.com/vi/swak5CfwW-E/maxresdefault.jpg') center / cover no-repeat;
+      border: 1px solid rgba(84,230,242,.28);
+    }
+    .world-visual::before { content:""; position:absolute; inset:0; width:auto; height:auto; border:0; transform:none; background:linear-gradient(0deg,rgba(8,13,16,.72),transparent 55%); }
+    .world-visual::after { content:none; }
+    .planet { display:none; }
+    .visual-label { position:absolute; bottom:20px; left:22px; z-index:2; color:var(--cyan); font:700 10px 'Exo 2',sans-serif; letter-spacing:.22em; }
+    .world-copy p { color: var(--muted); font-size: 14px; }
+    .data-line { display:flex; gap: 18px; align-items:center; padding: 15px 0; border-bottom:1px solid var(--line); color:#cbd5d7; font-size:12px; }
+    .data-line b { min-width:95px; color:var(--yellow); font:800 11px 'Exo 2',sans-serif; letter-spacing:.12em; }
+
+    .characters { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .character {
+      min-height: 330px; position:relative; display:flex; flex-direction:column; justify-content:end;
+      padding:22px; overflow:hidden; border:1px solid var(--line);
+      background: linear-gradient(160deg, rgba(84,230,242,.12), transparent 42%), linear-gradient(25deg,#202a2f,#14191d 75%);
+      transition: .25s;
+    }
+    .character:hover { transform: translateY(-5px); border-color:rgba(245,211,79,.5); }
+    .character-symbol { position:absolute; inset:15px 0 auto; text-align:center; font-size:100px; opacity:.8; filter:drop-shadow(0 0 25px rgba(84,230,242,.18)); }
+    .character:nth-child(2) .character-symbol { color:#f5d34f; }
+    .character:nth-child(3) .character-symbol { color:#9cebf0; }
+    .character:nth-child(4) .character-symbol { color:#d5c4ff; }
+    .character::before { content:""; position:absolute; top:45px; left:50%; width:140px; height:140px; border:1px solid rgba(255,255,255,.13); transform:translateX(-50%) rotate(45deg); }
+    .character-type { color:var(--cyan); font:800 9px 'Exo 2',sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    .character h3 { margin:5px 0 4px; font:800 21px 'Exo 2',sans-serif; text-transform:uppercase; }
+    .character p { margin:0; color:var(--muted); font-size:11px; }
+
+    .quote-section { padding: 80px 0 100px; }
+    .quote-box {
+      position:relative; padding:45px clamp(24px,6vw,70px); text-align:center;
+      border:1px solid rgba(84,230,242,.32);
+      background: radial-gradient(ellipse at 50% 0%, rgba(84,230,242,.11), transparent 60%), #171e22;
+    }
+    .quote-mark { color:var(--yellow); font:900 58px Georgia,serif; line-height:.8; }
+    blockquote { max-width:760px; margin:20px auto 25px; font:600 clamp(18px,3vw,27px)/1.4 'Exo 2',sans-serif; }
+    .quote-note { color:#849397; font-size:10px; letter-spacing:.08em; margin:18px 0 0; }
+    .quote-box .btn { margin:auto; }
+
+    footer { padding:28px 0; border-top:1px solid var(--line); color:#758286; font-size:10px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    .footer-inner strong { color:#b9c5c7; font-family:'Exo 2',sans-serif; letter-spacing:.12em; }
+    .glow { color:var(--cyan); }
+
+
+    .nav-tools { display:flex; align-items:center; gap:18px; }
+    .theme-toggle { display:inline-flex; align-items:center; gap:8px; padding:9px 12px; color:var(--cyan); background:rgba(84,230,242,.07); border:1px solid rgba(84,230,242,.42); cursor:pointer; font:800 10px 'Exo 2',sans-serif; letter-spacing:.1em; transition:.2s; }
+    .theme-toggle:hover { background:rgba(84,230,242,.16); }
+    .reason-image { height:150px; margin:22px -28px -28px; overflow:hidden; border-top:1px solid var(--line); }
+    .reason-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; opacity:.88; }
+    .reason:hover .reason-image img { transform:scale(1.05); opacity:1; }
+    .character { padding-top:205px; }
+    .character-image { position:absolute; inset:0 0 auto; height:190px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:linear-gradient(180deg,rgba(84,230,242,.12),rgba(20,25,29,.1)); }
+    .character-image img { width:100%; height:100%; object-fit:cover; object-position:center 22%; filter:drop-shadow(0 8px 20px rgba(0,0,0,.35)); }
+    .character { cursor:pointer; text-align:left; color:var(--text); font:inherit; }
+    .character:focus-visible { outline:2px solid var(--yellow); outline-offset:4px; }
+    .character-hint { margin-top:12px; color:var(--yellow); font:800 9px 'Exo 2',sans-serif; letter-spacing:.14em; }
+    .character-modal { position:fixed; inset:0; z-index:30; display:none; place-items:center; padding:22px; background:rgba(3,7,10,.82); backdrop-filter:blur(10px); }
+    .character-modal.open { display:grid; }
+    .modal-panel { position:relative; width:min(940px,100%); max-height:min(88vh,820px); overflow:auto; display:grid; grid-template-columns:minmax(260px,.9fr) 1.1fr; background:linear-gradient(145deg,#202a30,#11171b); border:1px solid rgba(84,230,242,.42); box-shadow:0 25px 90px rgba(0,0,0,.55); }
+    .modal-art { min-height:560px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; background:radial-gradient(circle at 50% 35%,rgba(84,230,242,.18),transparent 55%),linear-gradient(160deg,#26363c,#11171b); }
+    .modal-art img { width:100%; height:100%; max-height:680px; object-fit:contain; object-position:center bottom; }
+    .modal-copy { padding:clamp(25px,4vw,46px); align-self:center; }
+    .modal-kicker { color:var(--cyan); font:800 10px 'Exo 2',sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+    .modal-copy h2 { margin:10px 0 14px; font-size:clamp(30px,4vw,44px); }
+    .modal-copy p { color:#b5c1c4; font-size:13px; }
+    .modal-facts { display:grid; gap:12px; margin:24px 0; }
+    .modal-fact { padding:12px 14px; border-left:2px solid var(--yellow); background:rgba(255,255,255,.045); }
+    .modal-fact b { display:block; color:var(--yellow); font:800 10px 'Exo 2',sans-serif; letter-spacing:.12em; margin-bottom:4px; }
+    .modal-fact span { color:#c3ced0; font-size:12px; }
+    .modal-close { position:absolute; top:14px; right:14px; z-index:2; width:40px; height:40px; border:1px solid rgba(84,230,242,.5); background:rgba(10,16,19,.8); color:var(--cyan); font-size:22px; cursor:pointer; }
+    body.light .modal-panel { background:linear-gradient(145deg,#f6fbfc,#dce7e9); }
+    body.light .modal-copy p, body.light .modal-fact span { color:#526368; }
+    body.light .modal-fact { background:rgba(20,50,55,.05); }
+    .character-symbol { display:none; }
+    .quiz-section { background:linear-gradient(90deg,#1a2226,#141a1e); border-top:1px solid var(--line); }
+    .quiz-card { max-width:820px; margin:auto; padding:clamp(22px,5vw,44px); background:var(--panel); border:1px solid var(--line); }
+    .quiz-question { padding:20px 0; border-bottom:1px solid var(--line); }
+    .quiz-question h3 { margin:0 0 14px; font:700 17px 'Exo 2',sans-serif; }
+    .quiz-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .quiz-option { display:flex; align-items:center; gap:9px; padding:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--text); font-size:12px; cursor:pointer; }
+    .quiz-option:has(input:checked) { border-color:var(--cyan); background:rgba(84,230,242,.09); }
+    .quiz-option input { accent-color:var(--cyan); }
+    .quiz-actions { display:flex; flex-wrap:wrap; align-items:center; gap:15px; margin-top:24px; }
+    #quizResult { color:var(--cyan); font-weight:800; font-size:14px; }
+    .quiz-note { color:var(--muted); font-size:11px; margin-top:12px; }
+    /* Світла тема */
+    body.light { --bg:#e9eef0; --panel:#fff; --panel-2:#e2e9eb; --text:#172126; --muted:#58696e; --line:rgba(35,62,68,.18); background:var(--bg); }
+    body.light::before { background:radial-gradient(circle at 80% 10%,rgba(0,161,181,.10),transparent 28%),radial-gradient(circle at 5% 60%,rgba(194,151,0,.08),transparent 25%); }
+    body.light .topbar { background:rgba(238,244,245,.88); border-color:var(--line); }
+    body.light .nav-links { color:#46585d; }
+    body.light .hero { background:linear-gradient(90deg,rgba(230,238,240,.94) 0%,rgba(230,238,240,.82) 43%,rgba(230,238,240,.20) 100%),linear-gradient(0deg,rgba(230,238,240,.22),transparent 48%),url('https://www.endfielddex.com/images/gallery/banner_home.jpg') center 42% / cover no-repeat; }
+    body.light .hero p, body.light .world-copy p { color:#526368; }
+    body.light .world, body.light .quiz-section { background:linear-gradient(90deg,#dce6e8,#edf2f3); }
+    body.light .reason, body.light .character { background:linear-gradient(145deg,#fff,#e4ecee); }
+    body.light .world-visual { background-image:linear-gradient(0deg,rgba(230,238,240,.2),transparent 55%),url('https://img.youtube.com/vi/swak5CfwW-E/maxresdefault.jpg'); }
+    body.light .quote-box { background:radial-gradient(ellipse at 50% 0%,rgba(0,161,181,.10),transparent 60%),#fff; }
+    body.light .character-image { background:linear-gradient(180deg,rgba(0,161,181,.09),rgba(230,238,240,.1)); }
+    body.light footer { color:#617176; }
+
+    @media (max-width: 850px) {
+      .hero { min-height:680px; }
+      .hero-art { right:-5%; opacity:.48; }
+      .hero::before { right:-25%; }
+      .hero::after { right:-15%; }
+      .world-grid { gap:30px; }
+      .characters { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width:min(100% - 34px, var(--max)); }
+      .topbar { height:70px; }
+      .nav-links { gap:14px; font-size:9px; }
+      .nav-tag { display:none; }
+      .nav-tools { gap:0; }
+      .theme-toggle { padding:8px 9px; }
+      .brand { font-size:12px; }
+      .hero { min-height:700px; padding:130px 0 75px; }
+      .hero-content { max-width:100%; }
+      .hero-art { top:33%; right:-22%; font-size:140px; opacity:.25; }
+      .hero::before { width:420px; height:420px; top:220px; right:-55%; }
+      .hero::after { width:330px; height:330px; top:260px; right:-40%; }
+      .hero p { font-size:13px; }
+      .hero-index { margin-top:48px; }
+      section { padding:76px 0; }
+      .section-head { display:block; }
+      .section-head p { margin-top:16px; }
+      .reasons { grid-template-columns:1fr; }
+      .reason { min-height:220px; }
+      .world-grid { grid-template-columns:1fr; }
+      .world-visual { min-height:270px; }
+      .modal-panel { grid-template-columns:1fr; max-width:540px; }
+      .modal-art { min-height:300px; max-height:360px; }
+      .modal-art img { max-height:360px; }
+      .modal-copy { padding:24px; }
+      .planet { font-size:100px; }
+      .characters { gap:10px; }
+      .character { min-height:300px; padding:16px; padding-top:180px; }
+      .character-image { height:165px; }
+      .character-symbol { font-size:76px; }
+      .character h3 { font-size:17px; }
+      .character p { font-size:10px; }
+      .quote-box { padding:35px 18px; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width: 380px) {
+      .nav-links { gap:9px; font-size:8px; }
+      .brand { letter-spacing:.06em; }
+      .characters { grid-template-columns:1fr 1fr; }
+      .character { min-height:280px; padding-top:165px; }
+      .character-image { height:150px; }
+      .quiz-options { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="На головну">
+        <span class="brand-mark"><span>✦</span></span> ENDFIELD
+      </a>
+      <nav class="nav-links" aria-label="Головна навігація">
+        <a href="#reasons">Особливості</a>
+        <a href="#world">Світ</a>
+        <a href="#characters">Персонажі</a>
+        <a href="#quiz">Тест</a>
+      </nav>
+      <div class="nav-tools"><span class="nav-tag">TALOS-II // 01</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Увімкнути світлу тему" title="Змінити тему">☼ <span>ТЕМА</span></button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-art" aria-hidden="true">✧<small>EXPLORE • BUILD • SURVIVE</small></div>
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="eyebrow">Нова експедиція починається</div>
+          <h1>Arknights <span>Endfield</span></h1>
+          <p>Незвіданий світ. Небезпечні території. Нові можливості. Очоль команду Endfield Industries та проклади шлях крізь загадки планети Талос-II.</p>
+          <div class="actions">
+            <a class="btn" href="#reasons">Дослідити світ <span>↗</span></a>
+            <a class="btn secondary" href="#characters">Наш загін <span>＋</span></a>
+          </div>
+          <div class="hero-index">01 / ПОЧАТОК ЕКСПЕДИЦІЇ</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Чому варто спробувати</div><h2>3 причини зіграти</h2></div>
+          <p>Це пригода, у якій дослідження, стратегія та командна робота мають значення.</p>
+        </div>
+        <div class="reasons">
+          <article class="reason" data-number="01">
+            <div class="reason-icon">⌖</div>
+            <h3>Відкритий світ</h3>
+            <p>Досліджуй простори Талос-II, знаходь незвідані місця та розкривай таємниці далекої планети.</p><div class="reason-image"><img src="https://arknights.win/images/screenshots/promotion-wallpaper.png" alt="Дослідження відкритого світу Талос-II" loading="lazy" onerror="this.src='https://arknights.win/images/screenshots/hero-banner.jpg'"></div>
+          </article>
+          <article class="reason" data-number="02">
+            <div class="reason-icon">⚡</div>
+            <h3>Динамічні битви</h3>
+            <p>Створюй загін із різних оперативників, комбінуй їхні здібності та підлаштовуй тактику під ворогів.</p><div class="reason-image"><img src="https://img.youtube.com/vi/zlOS9NDEnKA/maxresdefault.jpg" alt="Бойова сцена Arknights Endfield" loading="lazy" onerror="this.src='https://arknights.win/images/screenshots/promotion-wallpaper.png'"></div>
+          </article>
+          <article class="reason" data-number="03">
+            <div class="reason-icon">▦</div>
+            <h3>Будівництво й розвиток</h3>
+            <p>Розвивай інфраструктуру, автоматизуй виробництво та перетворюй складні умови на нові можливості.</p><div class="reason-image"><img src="https://img.youtube.com/vi/cyby7LQ7pi4/maxresdefault.jpg" alt="Промислова база та автоматизація" loading="lazy" onerror="this.src='https://arknights.win/images/screenshots/promotion-wallpaper.png'"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world" id="world">
+      <div class="wrap world-grid">
+        <div class="world-visual" aria-label="Стилізована ілюстрація планети">
+          <div class="planet" aria-hidden="true">🪐</div>
+          <span class="visual-label">TALOS-II // UNKNOWN FRONTIER</span>
+        </div>
+        <div class="world-copy">
+          <div class="section-kicker">За межами відомого</div>
+          <h2>Ласкаво просимо на Талос-II</h2>
+          <p>Талос-II — сувора планета, де людство будує нове майбутнє серед небезпек і незвіданих територій. Ти — Endministrator, який має очолити експедицію, координувати оперативників і допомогти Endfield Industries розвивати цей світ.</p>
+          <div class="data-line"><b>МІСІЯ</b><span>Дослідження та освоєння планети</span></div>
+          <div class="data-line"><b>КОМАНДА</b><span>Оперативники Endfield</span></div>
+          <div class="data-line"><b>МЕТА</b><span>Створити майбутнє серед невідомого</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="characters">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Ті, хто поруч у експедиції</div><h2>Головні персонажі</h2></div>
+          <p>Знайомся з командою, яка допоможе пройти крізь небезпеки Талос-II.</p>
+        </div>
+        <div class="characters">
+          <button class="character" type="button" data-character="endministrator" aria-haspopup="dialog">
+            <div class="character-image"><img src="https://www.endfielddex.com/images/gallery/chr_0002_endminm.webp" alt="Endministrator — портрет" loading="lazy"></div>
+            <span class="character-type">Головний герой</span>
+            <h3>Endministrator</h3>
+            <p>Керує експедицією та визначає її подальший шлях.</p>
+            <span class="character-hint">ДЕТАЛЬНІШЕ ↗</span>
+          </button>
+          <button class="character" type="button" data-character="perlica" aria-haspopup="dialog">
+            <div class="character-image"><img src="https://www.endfielddex.com/images/gallery/chr_0004_pelica.webp" alt="Perlica — портрет" loading="lazy"></div>
+            <span class="character-type">Координаторка</span>
+            <h3>Perlica</h3>
+            <p>Допомагає організовувати роботу Endfield Industries.</p>
+            <span class="character-hint">ДЕТАЛЬНІШЕ ↗</span>
+          </button>
+          <button class="character" type="button" data-character="chen" aria-haspopup="dialog">
+            <div class="character-image"><img src="https://www.endfielddex.com/images/gallery/chr_0005_chen.webp" alt="Chen Qianyu — портрет" loading="lazy"></div>
+            <span class="character-type">Оперативниця</span>
+            <h3>Chen Qianyu</h3>
+            <p>Рішуча учасниця команди, яка підтримує загін у пригодах.</p>
+            <span class="character-hint">ДЕТАЛЬНІШЕ ↗</span>
+          </button>
+          <button class="character" type="button" data-character="wulfgard" aria-haspopup="dialog">
+            <div class="character-image"><img src="https://www.endfielddex.com/images/gallery/chr_0006_wolfgd.webp" alt="Wulfgard — портрет" loading="lazy"></div>
+            <span class="character-type">Оперативник</span>
+            <h3>Wulfgard</h3>
+            <p>Самостійний боєць із виразним характером і стилем.</p>
+            <span class="character-hint">ДЕТАЛЬНІШЕ ↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+
+    <div class="character-modal" id="characterModal" role="dialog" aria-modal="true" aria-labelledby="modalName" aria-hidden="true">
+      <div class="modal-panel">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Закрити вікно">×</button>
+        <div class="modal-art"><img id="modalImage" src="" alt=""></div>
+        <div class="modal-copy">
+          <div class="modal-kicker" id="modalRole">ДОСЬЄ ОПЕРАТИВНИКА</div>
+          <h2 id="modalName">Персонаж</h2>
+          <p id="modalBio"></p>
+          <div class="modal-facts">
+            <div class="modal-fact"><b>РОЛЬ У ГРІ</b><span id="modalGameRole"></span></div>
+            <div class="modal-fact"><b>СИЛЬНІ СТОРОНИ</b><span id="modalStrength"></span></div>
+            <div class="modal-fact"><b>ОСОБЛИВОСТІ</b><span id="modalTrait"></span></div>
+          </div>
+          <p class="quote-note">Фан-огляд персонажа. Конкретні характеристики та ефективність можуть залежати від ігрової версії.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="quiz-section" id="quiz">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Перевір свої знання</div><h2>Мінітест Endfield</h2></div>
+          <p>Три короткі запитання про світ і можливості гри. Перевір, наскільки уважно ти читала сторінку!</p>
+        </div>
+        <form class="quiz-card" id="quizForm">
+          <div class="quiz-question">
+            <h3>1. Як називається планета, яку досліджує команда?</h3>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q1" value="a"> Талос-II</label>
+              <label class="quiz-option"><input type="radio" name="q1" value="b"> Терра</label>
+              <label class="quiz-option"><input type="radio" name="q1" value="c"> Діджанг</label>
+              <label class="quiz-option"><input type="radio" name="q1" value="d"> Земля</label>
+            </div>
+          </div>
+          <div class="quiz-question">
+            <h3>2. Що можна розвивати в Endfield Industries?</h3>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q2" value="a"> Лише транспорт</label>
+              <label class="quiz-option"><input type="radio" name="q2" value="b"> Інфраструктуру та виробництво</label>
+              <label class="quiz-option"><input type="radio" name="q2" value="c"> Музичну студію</label>
+              <label class="quiz-option"><input type="radio" name="q2" value="d"> Космічний туризм</label>
+            </div>
+          </div>
+          <div class="quiz-question">
+            <h3>3. Яка героїня є координаторкою в нашому огляді?</h3>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q3" value="a"> Chen Qianyu</label>
+              <label class="quiz-option"><input type="radio" name="q3" value="b"> Wulfgard</label>
+              <label class="quiz-option"><input type="radio" name="q3" value="c"> Perlica</label>
+              <label class="quiz-option"><input type="radio" name="q3" value="d"> Endministrator</label>
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn" type="submit">Перевірити відповіді <span>↗</span></button>
+            <button class="btn secondary" type="reset" id="quizReset">Скинути</button>
+            <span id="quizResult" aria-live="polite"></span>
+          </div>
+          <p class="quiz-note" id="quizFeedback"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="wrap">
+        <div class="quote-box">
+          <div class="section-kicker">Слова для нової експедиції</div>
+          <div class="quote-mark">“</div>
+          <blockquote id="quoteText" aria-live="polite">Кожен незвіданий горизонт — це шанс створити щось нове.</blockquote>
+          <button class="btn" id="quoteButton" type="button">Випадкова цитата з гри <span>⟳</span></button>
+          <p class="quote-note">Фанатські стилізовані репліки, створені для цієї сторінки; це не дослівні цитати з гри.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <strong>ARKNIGHTS: ENDFIELD <span class="glow">/ FAN PAGE</span></strong>
+      <span>Неофіційна фансторінка. Арт належить Hypergryph / Gryphline; використано для некомерційного фанпроєкту.</span>
+      <p>Створено: Меланією, 10-В клас, 2026</p>
+      <a href="#home">НА ПОЧАТОК ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const quotes = [
+      "Кожен незвіданий горизонт — це шанс створити щось нове.",
+      "Справжня сила команди — у довірі одне до одного.",
+      "Майбутнє не чекає на нас. Ми будуємо його самі.",
+      "Навіть серед невідомого завжди можна знайти правильний напрямок.",
+      "Крок за кроком ми перетворимо цю територію на наш новий дім.",
+      "Найскладніші завдання починаються з рішення не здаватися."
+    ];
+
+    const quoteText = document.getElementById("quoteText");
+    const quoteButton = document.getElementById("quoteButton");
+    let previousIndex = 0;
+
+    quoteButton.addEventListener("click", () => {
+      let nextIndex;
+      do {
+        nextIndex = Math.floor(Math.random() * quotes.length);
+      } while (quotes.length > 1 && nextIndex === previousIndex);
+
+      previousIndex = nextIndex;
+      quoteText.animate(
+        [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 320, easing: "ease-out" }
+      );
+      quoteText.textContent = quotes[nextIndex];
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      themeToggle.innerHTML = isLight ? "☾ <span>ТЕМА</span>" : "☼ <span>ТЕМА</span>";
+      themeToggle.setAttribute("aria-label", isLight ? "Увімкнути темну тему" : "Увімкнути світлу тему");
+    });
+
+
+    const characterData = {
+      endministrator: {
+        name: "Endministrator",
+        role: "КЕРІВНИК ЕКСПЕДИЦІЇ",
+        image: "https://www.endfielddex.com/images/gallery/chr_0002_endminm.webp",
+        bio: "Ендміністратор — центральна постать історії. Після пробудження він повертається до Endfield Industries і очолює експедицію на Талос-II. Його минуле пов'язане з компанією та її командою, а головна мета — допомогти людству розвиватися на новій планеті.",
+        gameRole: "Клас: Вартовий (Guard). Стихія: фізична. Головний персонаж, який поєднує бойову участь і керівництво експедицією.",
+        strength: "Універсальність у загоні, контроль ситуації та взаємодія з навичками інших оперативників.",
+        trait: "Рішучість, відповідальність і загадкове минуле, яке поступово розкривається." 
+      },
+      perlica: {
+        name: "Perlica",
+        role: "КООРДИНАТОРКА ENDFIELD INDUSTRIES",
+        image: "https://www.endfielddex.com/images/gallery/chr_0004_pelica.webp",
+        bio: "Perlica — керівниця Endfield Industries та офіційна представниця компанії. Вона відповідає за роботу організації, технологічні дослідження й координацію команди. Поки Ендміністратор був відсутній, саме вона очолювала кризову групу.",
+        gameRole: "Клас: Чаклун (Caster). Стихія: електрика. Сюжетна керівниця та оперативниця, що допомагає команді контролювати перебіг бою.",
+        strength: "Електричні ефекти та накладання Electrification, що допомагає посилювати магічні атаки загону.",
+        trait: "Розумна, спокійна й рішуча; має сильні організаторські здібності." 
+      },
+      chen: {
+        name: "Chen Qianyu",
+        role: "ОПЕРАТИВНИЦЯ",
+        image: "https://www.endfielddex.com/images/gallery/chr_0005_chen.webp",
+        bio: "Chen Qianyu — членкиня кризової команди Endfield Industries. З дитинства вона вивчала бойові мистецтва, довго мандрувала Талос-II самостійно, а згодом приєдналася до Endfield на запрошення Perlica. Вона оптимістична, смілива й завжди готова допомогти.",
+        gameRole: "Клас: Вартовий (Guard). Стихія: фізична. Оперативниця ближнього бою, яка спеціалізується на контролі супротивників.",
+        strength: "Може підкидати ворогів, накопичувати вразливість і викликати сильне оглушення (Stagger).",
+        trait: "Володіє власним стилем фехтування, швидко навчається та цінує справедливість." 
+      },
+      wulfgard: {
+        name: "Wulfgard",
+        role: "ОПЕРАТИВНИК",
+        image: "https://www.endfielddex.com/images/gallery/chr_0006_wolfgd.webp",
+        bio: "Catello Wulfgard Luppino — колишній найманець із клану Pack, який тепер працює в кризовій команді Endfield Industries. Він добре знає суворі окраїни цивілізації, вміє розвідувати місцевість і не поспішає довіряти людям, але може стати надійним другом.",
+        gameRole: "Клас: Чаклун (Caster). Стихія: жар (Heat). Дистанційний оперативник, який спеціалізується на теплових ефектах.",
+        strength: "Накладає Heat Infliction і Combustion, а також може посилювати атаки завдяки реакціям стихій.",
+        trait: "Самостійний, уважний і досвідчений у розвідці; цінує довіру та вірність своїм." 
+      }
+    };
+    const characterModal = document.getElementById("characterModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalImage = document.getElementById("modalImage");
+    let lastCharacterTrigger = null;
+    function closeCharacterModal() {
+      characterModal.classList.remove("open");
+      characterModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastCharacterTrigger) lastCharacterTrigger.focus();
+    }
+    document.querySelectorAll("[data-character]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const info = characterData[card.dataset.character];
+        if (!info) return;
+        lastCharacterTrigger = card;
+        document.getElementById("modalName").textContent = info.name;
+        document.getElementById("modalRole").textContent = info.role;
+        document.getElementById("modalBio").textContent = info.bio;
+        document.getElementById("modalGameRole").textContent = info.gameRole;
+        document.getElementById("modalStrength").textContent = info.strength;
+        document.getElementById("modalTrait").textContent = info.trait;
+        modalImage.src = info.image;
+        modalImage.alt = info.name + " — повнорозмірна ілюстрація персонажа";
+        characterModal.classList.add("open");
+        characterModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        modalClose.focus();
+      });
+    });
+    modalClose.addEventListener("click", closeCharacterModal);
+    characterModal.addEventListener("click", (event) => {
+      if (event.target === characterModal) closeCharacterModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && characterModal.classList.contains("open")) closeCharacterModal();
+    });
+
+    const quizForm = document.getElementById("quizForm");
+    quizForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const answers = { q1: "a", q2: "b", q3: "c" };
+      let score = 0;
+      let answered = 0;
+      for (const [question, correct] of Object.entries(answers)) {
+        const selected = quizForm.querySelector(`input[name="${question}"]:checked`);
+        if (selected) {
+          answered++;
+          if (selected.value === correct) score++;
+        }
+      }
+      const result = document.getElementById("quizResult");
+      const feedback = document.getElementById("quizFeedback");
+      if (answered < 3) {
+        result.textContent = `Відповідай на всі запитання: ${answered}/3.`;
+        feedback.textContent = "Обери по одному варіанту в кожному запитанні.";
+      } else {
+        result.textContent = `Твій результат: ${score} із 3!`;
+        feedback.textContent = score === 3 ? "Чудово! Ти добре знаєш світ Endfield." : score === 2 ? "Гарний результат! Ще трохи — і буде максимум." : "Дякуємо за проходження! Переглянь розділи сайту та спробуй ще раз.";
+      }
+    });
+    document.getElementById("quizReset").addEventListener("click", () => {
+      document.getElementById("quizResult").textContent = "";
+      document.getElementById("quizFeedback").textContent = "";
+    });
+  </script>
+</body>
+</html>
